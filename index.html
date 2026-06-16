@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aging Well Workshop — Speaker Assignments</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1A3A5C;
+  --navy-dark:#0F2440;
+  --navy-mid:#2B5280;
+  --navy-light:#EAF1FA;
+  --navy-pale:#F0F6FC;
+  --gold:#E8A820;
+  --gold-light:#FDF3DC;
+  --gold-dark:#B07810;
+  --gold-mid:#F5C84A;
+  --white:#FFFFFF;
+  --ink:#1A2530;
+  --muted:#5A7090;
+  --border:#CADAEA;
+  --border-light:#DDE9F5;
+  --paper:#F5F8FC;
+  --confirmed:#1A6B3A;
+  --confirmed-bg:#E6F4EC;
+  --pending-bg:#FDF3DC;
+  --panel-bg:#F0F4FA;
+}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+.header{background:var(--navy-dark);padding:28px 40px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold);}
+.header-brand{display:flex;flex-direction:column;gap:2px;}
+.header-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-mid);}
+.header-h1{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);line-height:1.1;}
+.header-h2{font-family:'DM Serif Display',serif;font-size:18px;color:#8BAFD4;font-style:italic;line-height:1.2;}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.logo-zone{width:80px;height:56px;border:1.5px dashed #3A5A7A;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex-shrink:0;overflow:hidden;position:relative;}
+.logo-zone:hover{border-color:var(--gold);background:rgba(232,168,32,.08);}
+.logo-zone img{width:100%;height:100%;object-fit:contain;}
+.logo-zone-label{font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#4A7AAA;text-align:center;line-height:1.4;padding:4px;}
+.logo-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.logo-remove{position:absolute;top:2px;right:2px;background:rgba(15,36,64,.7);color:var(--white);border:none;border-radius:50%;width:16px;height:16px;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;}
+.logo-zone:hover .logo-remove{display:flex;}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid transparent;transition:all .15s;white-space:nowrap;}
+.btn-gold{background:var(--gold);color:var(--navy-dark);border-color:var(--gold);}
+.btn-gold:hover{background:var(--gold-mid);}
+.btn-ghost{background:transparent;color:#8BAFD4;border-color:#2B4A6A;}
+.btn-ghost:hover{color:var(--white);border-color:#4A7AAA;}
+
+/* STATS */
+.stats-bar{background:var(--navy);padding:12px 40px;display:flex;gap:28px;flex-wrap:wrap;border-bottom:1px solid #243E5C;}
+.stat{display:flex;flex-direction:column;gap:1px;}
+.stat-num{font-size:18px;font-weight:600;color:var(--white);}
+.stat-num.gold{color:var(--gold-mid);}
+.stat-num.green{color:#4FD880;}
+.stat-label{font-size:10px;color:#6890B0;letter-spacing:.07em;text-transform:uppercase;}
+
+/* MAIN */
+.main{padding:28px 40px;max-width:1100px;}
+
+/* SESSION CARD — the big "one box" container */
+.session-card{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  margin-bottom:24px;
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(26,58,92,.06);
+}
+.session-card.is-pool{border-color:#C0B8D8;background:#FAFAFC;}
+
+/* SESSION HEADER — date strip + title row */
+.session-date-strip{
+  background:var(--navy);
+  color:var(--white);
+  padding:8px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.session-card.is-pool .session-date-strip{background:#4A4060;}
+.session-date{font-size:12px;font-weight:500;color:var(--gold-mid);letter-spacing:.04em;}
+.session-num-title{display:flex;align-items:center;gap:10px;flex:1;}
+.session-num{font-family:'DM Serif Display',serif;font-size:18px;color:var(--gold-mid);}
+.session-title-input{background:transparent;border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--white);outline:none;flex:1;padding:2px 4px;border-radius:4px;transition:all .15s;}
+.session-title-input:hover{background:rgba(255,255,255,.08);}
+.session-title-input:focus{background:rgba(255,255,255,.12);box-shadow:0 0 0 2px var(--gold-mid);}
+.strip-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.toggle-btn{background:none;border:none;cursor:pointer;color:#8BAFD4;font-size:16px;padding:2px 6px;line-height:1;transition:transform .2s;}
+.session-card.open .toggle-btn{transform:rotate(180deg);}
+
+/* STATUS BADGES */
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;letter-spacing:.04em;}
+.badge-confirmed{background:var(--confirmed-bg);color:var(--confirmed);}
+.badge-pending{background:var(--pending-bg);color:var(--gold-dark);}
+.badge-pool{background:#EDE8F5;color:#5A4A80;}
+.badge-panel{background:var(--navy-light);color:var(--navy-mid);margin-left:4px;}
+
+/* SESSION BODY */
+.session-body{display:none;}
+.session-card.open .session-body{display:block;}
+
+/* THREE COLUMNS INSIDE A SESSION */
+.session-inner{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border-light);}
+
+/* SPEAKERS COLUMN */
+.col-speakers{border-right:1px solid var(--border-light);padding:0;}
+.col-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 16px 6px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--navy-pale);}
+
+/* SPEAKER SLOT */
+.speaker-slot{padding:10px 14px;border-bottom:1px solid var(--border-light);display:flex;align-items:flex-start;gap:8px;}
+.speaker-slot:last-of-type{border-bottom:none;}
+.slot-handle{color:var(--border);cursor:grab;font-size:14px;padding-top:2px;flex-shrink:0;}
+/* SPEAKER LOGO */
+.spk-logo-wrap{width:44px;height:44px;flex-shrink:0;border-radius:6px;border:1.5px dashed var(--border);background:var(--navy-pale);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:all .15s;}
+.spk-logo-wrap:hover{border-color:var(--gold);background:var(--gold-light);}
+.spk-logo-wrap img{width:100%;height:100%;object-fit:contain;display:none;}
+.spk-logo-wrap.has-logo img{display:block;}
+.spk-logo-wrap.has-logo{border-style:solid;border-color:var(--border);}
+.spk-logo-placeholder{font-size:9px;font-weight:600;color:#8AAAC8;text-align:center;line-height:1.3;letter-spacing:.04em;pointer-events:none;}
+.spk-logo-wrap.has-logo .spk-logo-placeholder{display:none;}
+.spk-logo-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.spk-logo-remove{position:absolute;top:1px;right:1px;background:rgba(15,36,64,.75);color:#fff;border:none;border-radius:50%;width:14px;height:14px;font-size:9px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;padding:0;}
+.spk-logo-wrap.has-logo:hover .spk-logo-remove{display:flex;}
+
+/* PANEL GROUP */
+.panel-group{border:1.5px solid var(--border);border-radius:8px;margin:8px 12px;background:var(--panel-bg);overflow:hidden;}
+.panel-group-header{background:var(--navy-light);padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--border);}
+.panel-group-name{font-size:11px;font-weight:600;color:var(--navy-mid);}
+.panel-group-name-input{background:transparent;border:none;font-size:11px;font-weight:600;color:var(--navy-mid);font-family:'Inter',sans-serif;outline:none;flex:1;padding:0;}
+.panel-group-name-input:focus{background:rgba(255,255,255,.6);border-radius:3px;padding:1px 4px;}
+.panel-member{padding:6px 10px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:6px;}
+.panel-member:last-child{border-bottom:none;}
+.panel-member-name{font-size:12px;flex:1;color:var(--ink);}
+
+.speaker-info{flex:1;min-width:0;}
+.spk-name-input,.spk-org-input,.spk-role-input,.spk-email-input,.spk-phone-input{
+  background:transparent;border:1px solid transparent;border-radius:3px;
+  font-family:'Inter',sans-serif;color:var(--ink);outline:none;padding:1px 5px;
+  transition:all .12s;width:100%;
+}
+.spk-name-input:hover,.spk-org-input:hover,.spk-role-input:hover,.spk-email-input:hover,.spk-phone-input:hover{border-color:var(--border);background:var(--paper);}
+.spk-name-input:focus,.spk-org-input:focus,.spk-role-input:focus,.spk-email-input:focus,.spk-phone-input:focus{border-color:var(--navy-mid);background:var(--white);box-shadow:0 0 0 2px rgba(43,82,128,.12);}
+.spk-name-input{font-size:13px;font-weight:600;}
+.spk-org-input{font-size:11px;color:var(--muted);}
+.spk-role-input{font-size:11px;color:var(--navy-mid);}
+.spk-email-input{font-size:11px;color:var(--navy-mid);}
+.spk-phone-input{font-size:11px;color:var(--muted);}
+
+.spk-btns{display:flex;flex-direction:column;gap:3px;flex-shrink:0;}
+.approve-btn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s;}
+.approve-btn:hover{border-color:var(--confirmed);background:var(--confirmed-bg);}
+.approve-btn.confirmed{border-color:var(--confirmed);background:var(--confirmed);color:var(--white);}
+.icon-btn{background:none;border:none;cursor:pointer;font-size:12px;color:var(--border);padding:2px;border-radius:3px;transition:all .12s;line-height:1;}
+.icon-btn:hover.move{color:var(--navy-mid);background:var(--navy-pale);}
+.icon-btn:hover.del{color:#C04030;background:#FEF0ED;}
+
+/* ADD BUTTONS */
+.add-row{padding:8px 14px;border-top:1px dashed var(--border-light);display:flex;gap:6px;flex-wrap:wrap;background:var(--paper);}
+.add-sm-btn{font-size:11px;color:var(--muted);cursor:pointer;background:none;border:1px dashed var(--border);font-family:'Inter',sans-serif;padding:3px 8px;border-radius:4px;transition:all .12s;}
+.add-sm-btn:hover{color:var(--navy-mid);border-color:var(--navy-mid);background:var(--navy-pale);}
+
+/* TABLE SPONSOR COLUMN */
+.col-tables{border-right:1px solid var(--border-light);padding:0;}
+.table-slot{padding:10px 14px;border-bottom:1px solid var(--border-light);}
+.table-slot:last-child{border-bottom:none;}
+.table-slot-num{font-size:10px;font-weight:600;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.table-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
+.table-field{width:100%;background:transparent;border:1px solid transparent;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;color:var(--ink);padding:3px 6px;outline:none;transition:all .12s;margin-bottom:3px;}
+.table-field:hover{border-color:var(--border);background:var(--paper);}
+.table-field:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 2px rgba(232,168,32,.15);}
+.table-field.empty{color:var(--muted);}
+.table-reserve-btn{font-size:10px;color:var(--muted);background:none;border:1px dashed var(--border);border-radius:4px;padding:2px 7px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;margin-top:4px;}
+.table-reserve-btn.reserved{border-style:solid;border-color:var(--gold);color:var(--gold-dark);background:var(--gold-light);}
+.table-reserve-btn:hover{border-color:var(--gold);color:var(--gold-dark);}
+
+/* NOTES COLUMN */
+.col-notes{padding:0;}
+.notes-area{width:100%;min-height:90px;resize:vertical;background:transparent;border:none;font-family:'Inter',sans-serif;font-size:12px;color:var(--ink);padding:10px 14px;outline:none;line-height:1.6;}
+.notes-area:focus{background:var(--navy-pale);}
+.notes-area::placeholder{color:var(--border);}
+
+/* POOL LABEL */
+.pool-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A6090;padding:8px 16px 4px;background:#F4F2FA;}
+
+/* BIO MODAL */
+.bio-modal-wrap{display:none;position:fixed;inset:0;background:rgba(15,36,64,.55);z-index:600;align-items:center;justify-content:center;}
+.bio-modal-wrap.open{display:flex;}
+.bio-modal{background:var(--white);border-radius:14px;padding:0;min-width:340px;max-width:520px;width:92%;box-shadow:0 16px 48px rgba(15,36,64,.25);border-top:3px solid var(--gold);overflow:hidden;}
+.bio-modal-header{background:var(--navy);padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.bio-modal-logo{width:48px;height:48px;border-radius:6px;border:1.5px solid rgba(255,255,255,.2);background:var(--navy-mid);object-fit:contain;display:none;}
+.bio-modal-logo.show{display:block;}
+.bio-modal-logo-placeholder{width:48px;height:48px;border-radius:6px;border:1.5px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.06em;text-align:center;line-height:1.3;flex-shrink:0;}
+.bio-modal-title{flex:1;min-width:0;}
+.bio-modal-name{font-family:'DM Serif Display',serif;font-size:18px;color:var(--white);line-height:1.1;}
+.bio-modal-meta{font-size:12px;color:#8BAFD4;margin-top:2px;}
+.bio-modal-body{padding:20px;}
+.bio-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.bio-textarea{width:100%;min-height:110px;max-height:200px;resize:vertical;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);line-height:1.7;outline:none;transition:all .15s;background:var(--paper);}
+.bio-textarea:focus{border-color:var(--navy-mid);background:var(--white);box-shadow:0 0 0 3px rgba(43,82,128,.1);}
+.bio-textarea::placeholder{color:#B0C4D8;}
+.bio-char-count{font-size:10px;color:var(--muted);text-align:right;margin-top:4px;}
+.bio-modal-footer{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;background:var(--navy-pale);}
+.bio-save-btn{background:var(--navy);color:var(--white);border:none;border-radius:6px;padding:8px 18px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;}
+.bio-save-btn:hover{background:var(--navy-mid);}
+.bio-cancel-btn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;}
+/* bio indicator dot on speaker name */
+.spk-bio-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;margin-left:5px;vertical-align:middle;flex-shrink:0;}
+.spk-name-btn{background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink);padding:1px 5px;border-radius:3px;text-align:left;transition:all .12s;width:100%;}
+.spk-name-btn:hover{background:var(--navy-pale);color:var(--navy-mid);}
+/* MOVE MODAL */
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(15,36,64,.5);z-index:500;align-items:center;justify-content:center;}
+.modal-wrap.open{display:flex;}
+.modal{background:var(--white);border-radius:14px;padding:24px;min-width:300px;max-width:400px;width:90%;box-shadow:0 16px 48px rgba(15,36,64,.2);border-top:3px solid var(--gold);}
+.modal h3{font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy-dark);margin-bottom:4px;}
+.modal p{font-size:12px;color:var(--muted);margin-bottom:14px;}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;}
+.pick-btn{padding:8px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--ink);transition:all .12s;line-height:1.3;}
+.pick-btn:hover{border-color:var(--navy-mid);background:var(--navy-pale);color:var(--navy-mid);}
+.pick-num{font-size:10px;color:var(--muted);display:block;margin-bottom:1px;}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;}
+.modal-close{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy-dark);color:var(--white);padding:10px 18px;border-radius:8px;font-size:12px;display:none;z-index:999;border-left:3px solid var(--gold);}
+.toast.show{display:block;animation:fadeUp .2s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* DRAGGING */
+.dragging{opacity:.35;}
+.drag-over-before{border-top:2px solid var(--gold)!important;}
+
+@media(max-width:700px){
+  .header,.stats-bar,.main{padding-left:14px;padding-right:14px;}
+  .session-inner{grid-template-columns:1fr;}
+  .col-speakers,.col-tables{border-right:none;border-bottom:1px solid var(--border-light);}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-eyebrow">Aging Well Workshop</div>
+    <div class="header-h1">Speaker Assignments</div>
+  </div>
+  <div class="logo-zone" id="logoZone" title="Click to upload logo">
+    <img id="logoImg" src="" alt="" style="display:none;" />
+    <div class="logo-zone-label" id="logoLabel">Add<br>Logo</div>
+    <input type="file" accept="image/*" onchange="uploadLogo(event)" id="logoInput" />
+    <button class="logo-remove" id="logoRemove" onclick="removeLogo(event)" title="Remove logo">✕</button>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="expandAll()">Expand all</button>
+    <button class="btn btn-ghost" onclick="collapseAll()">Collapse all</button>
+    <button class="btn btn-gold" onclick="exportData()">⬇ Export</button>
+  </div>
+</div>
+
+<div class="stats-bar" id="statsBar"></div>
+<div class="main" id="mainContent"></div>
+
+<div class="bio-modal-wrap" id="bioModal">
+  <div class="bio-modal">
+    <div class="bio-modal-header">
+      <img class="bio-modal-logo" id="bioModalLogo" src="" alt="" />
+      <div class="bio-modal-logo-placeholder" id="bioModalLogoPlaceholder">Logo</div>
+      <div class="bio-modal-title">
+        <div class="bio-modal-name" id="bioModalName"></div>
+        <div class="bio-modal-meta" id="bioModalMeta"></div>
+      </div>
+    </div>
+    <div class="bio-modal-body">
+      <div class="bio-label">Speaker bio <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#B0C4D8;">— 3 to 5 sentences</span></div>
+      <textarea class="bio-textarea" id="bioTextarea" placeholder="Add a short bio: who you are, your background, and what you'll be covering in this session…" maxlength="800" oninput="updateBioCount()"></textarea>
+      <div class="bio-char-count"><span id="bioCharCount">0</span> / 800 characters</div>
+    </div>
+    <div class="bio-modal-footer">
+      <button class="bio-cancel-btn" onclick="closeBioModal()">✕ Cancel</button>
+      <button class="bio-save-btn" onclick="saveBio()">Save bio</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="moveModal">
+  <div class="modal">
+    <h3>Move Speaker</h3>
+    <p id="moveModalSub">Choose a session.</p>
+    <div class="pick-grid" id="moveModalGrid"></div>
+    <div class="modal-footer">
+      <button class="modal-close" onclick="closeModal()">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'agingwell_v2';
+
+const DATES = ['Wed, Aug 26','Wed, Sep 2','Wed, Sep 9','Wed, Sep 16','Wed, Sep 23','Wed, Sep 30','Wed, Oct 7','Wed, Oct 14','Wed, Oct 21','Wed, Oct 28','Wed, Nov 4','Wed, Nov 11'];
+
+const DEFAULT = {sessions:[
+  {id:1,num:'01',title:'Setting Your Vision',date:DATES[0],speakers:[
+    {id:'s1',name:'Jane Costello',org:'Edward Jones',role:'Financial Planner',email:'jane.costello@edwardjones.com',phone:'707-579-3784',confirmed:false,isPanel:false},
+    {id:'s2',name:'Kate Bond',org:'',role:'Geriatric Care Manager',email:'katej007@comcast.net',phone:'650-544-7007',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:2,num:'02',title:'Evaluating Your Current Living Situation',date:DATES[1],speakers:[
+    {id:'s3',name:'Alan Flores',org:'Adaptable Mobility / United',role:'',email:'alan.flores@unitedaccess.com',phone:'707-791-9761',confirmed:false,isPanel:false},
+    {id:'s4',name:'Michael Del Vecchio',org:'Grip it Grab Bars',role:'Grab Bar',email:'gribitgrabbars@gmail.com',phone:'',confirmed:false,isPanel:false},
+    {id:'s5',name:'Brook Steiner',org:'Kreger and Associates',role:'',email:'brook@kregerandassociates.com',phone:'',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:3,num:'03',title:'Exploring Future Housing & Care Options',date:DATES[2],speakers:[
+    {id:'s6',name:'Jet Howell',org:'Jet Senior Living Solutions',role:'Placement Agent',email:'jet@jetsseniorliving.com',phone:'707-495-9385',confirmed:false,isPanel:false},
+    {id:'s7',name:'Stacy Vereulen',org:'Springfield Place / Leisurecare',role:'',email:'svereulen@leisurecare.com',phone:'707-769-3300',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:4,num:'04',title:'Decluttering and Downsizing',date:DATES[3],speakers:[
+    {id:'s8',name:'Amanda',org:"Betsy's Moving",role:'Mover / Move Manager',email:'betsysmovinginc@gmail.com',phone:'707-322-0620',confirmed:false,isPanel:false},
+    {id:'s9',name:'Teerah Rochioli',org:'North Bay Online Estate Auctions',role:'Estate Sales',email:'bidnowonline@gmail.com',phone:'707-385-3672',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:5,num:'05',title:'Legal, Financial & Medical',date:DATES[4],speakers:[
+    {id:'s10',name:'Susan Barrett',org:'',role:'Trust Attorney',email:'sbarrett@clrob.com',phone:'707-523-0480',confirmed:false,isPanel:false},
+    {id:'s11',name:'Allison Boone',org:'',role:'CPA / Bookkeeping',email:'alllisonjboone9@gmail.com',phone:'',confirmed:false,isPanel:false},
+    {id:'s12',name:'Victoria Maxwell',org:'',role:'Trust Attorney',email:'victoria@vmrealestatelaw.com',phone:'707-277-1015',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:6,num:'06',title:'Health & Safety',date:DATES[5],speakers:[
+    {id:'s13',name:'Paige Yahya',org:'Streamline Healthcare Advocates',role:'RN Care Manager',email:'paige@streamlineadvocates.com',phone:'707-790-7125',confirmed:false,isPanel:false},
+    {id:'s14',name:'Michael Thompson',org:'HiCap Medicare',role:'',email:'hicapinfo@sasnb.org',phone:'707-796-3147',confirmed:false,isPanel:false},
+    {id:'s15',name:'Tracy Hinman',org:'Alegre In Home Care',role:'In Home Care',email:'tracyh@alegrecare.com',phone:'707-703-1195',confirmed:false,isPanel:false},
+    {id:'s16',name:'Katie Belcher',org:'Home Instead',role:'In Home Care',email:'katie.belcher@homeinstead.com',phone:'707-596-0194',confirmed:false,isPanel:false},
+    {id:'s17',name:'Kirsten Stewart',org:'Hired Hands Homecare Inc',role:'In Home Care',email:'kirstenkstewart@gmail.com',phone:'707-575-4700',confirmed:false,isPanel:false},
+    {id:'s18',name:'Kim Scott',org:'Hildendale',role:'In Home Care',email:'kim@hillendale.net',phone:'707-360-1669',confirmed:false,isPanel:false},
+    {id:'s19',name:'Jaz Baweja',org:'Griswold Home Care',role:'In Home Care',email:'jaz.baweja@griswold.com',phone:'707-623-1911',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:7,num:'07',title:'Circle of Support',date:DATES[6],speakers:[
+    {id:'s20',name:'Lauren Hibdon',org:"Alzheimer's Association",role:'',email:'lhibdon@alz.org',phone:'707-573-1210',confirmed:false,isPanel:false},
+    {id:'s21',name:'Redwood Caregiver Resource Center',org:'',role:'Community Resource',email:'rcrc@redwoodcrc.org',phone:'707-542-0282',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:8,num:'08',title:'Future Living and Care Needs',date:DATES[7],speakers:[
+    {id:'s22',name:'Maria / Liv',org:'Madrona',role:'Hospice',email:'lprado@madronahospicecare.com',phone:'707-479-4971',confirmed:false,isPanel:false},
+    {id:'s23',name:'Nicole',org:'Blue Oak PA',role:'Rehab / Skilled Nursing',email:'nburke@blueoakpa.com',phone:'707-239-4961',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:9,num:'09',title:'90 Day Action Plan',date:DATES[8],speakers:[
+    {id:'s24',name:'Sarah Trejo',org:'',role:'Fiduciary',email:'sarah@kosbietrustee.com',phone:'707-385-1594',confirmed:false,isPanel:false},
+    {id:'s25',name:'Jeannine Patterson',org:'',role:'Fiduciary',email:'jeannine@northbayfiduciary.com',phone:'707-231-9868',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:10,num:'10',title:'Preparing for Change',date:DATES[9],speakers:[
+    {id:'s26',name:'Korina Weatherson',org:'Friends House',role:'',email:'kweatherson@frontporch.net',phone:'707-573-4508',confirmed:false,isPanel:false},
+    {id:'s27',name:'Stacy Iversen',org:'Treasure House',role:'Lender / Downsizing',email:'stacyiversen@comcast.net',phone:'707-529-1151',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:11,num:'11',title:'Next Steps',date:DATES[10],speakers:[
+    {id:'s28',name:'Erika Lee',org:'Aura',role:'Hospice',email:'erika.lee@aurahospice.com',phone:'707-494-6231',confirmed:false,isPanel:false},
+    {id:'s29',name:'Rebuilding Together Petaluma',org:'',role:'',email:'admin@rtpetaluma.org',phone:'707-765-3944',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:12,num:'12',title:'Legacy',date:DATES[11],speakers:[
+    {id:'s30',name:'Willow Taraja',org:'',role:'End of Life',email:'willowtaraja@yahoo.com',phone:'(707) 326-1652',confirmed:false,isPanel:false},
+    {id:'s31',name:'Heidi Levy',org:'',role:'Fiduciary',email:'heidimlevy@gmail.com',phone:'408-313-6064',confirmed:false,isPanel:false}
+  ],panels:[],tables:[{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false},{name:'',contact:'',reserved:false}],notes:''},
+  {id:13,num:'13',title:'Unassigned / Alternates',date:'',isPool:true,speakers:[
+    {id:'s32',name:'Connie',org:'Aust Fiduciary',role:'Fiduciary',email:'connie@austfuduciary.com',phone:'707-478-8532',confirmed:false,isPanel:false},
+    {id:'s33',name:'Meghann Barkley',org:'Solstice / Provincial Senior Living',role:'',email:'mbarkley@provincialseniorliving.com',phone:'707-810-0708',confirmed:false,isPanel:false},
+    {id:'s34',name:'Roberta Murray',org:'Enso / Kendal',role:'',email:'rmurry@enso.kendal.org',phone:'707-756-5034',confirmed:false,isPanel:false},
+    {id:'s35',name:'Kimberly Webb',org:'Cogir',role:'',email:'Kimberly.webb@cogirusa.com',phone:'210-844-1753',confirmed:false,isPanel:false},
+    {id:'s36',name:'Lisa Turke',org:'Oakmont Gardens',role:'',email:'turkelisa@oakmontgardens.com',phone:'707-326-7289',confirmed:false,isPanel:false},
+    {id:'s37',name:'Sean Baron',org:'Santa Rosa Hills / BW Living',role:'',email:'sean.baron@bwliving.com',phone:'',confirmed:false,isPanel:false}
+  ],panels:[],tables:[],notes:''}
+]};
+
+let state = loadState();
+let openSessions = new Set(state.sessions.map(s=>s.id));
+let movingEntry = null;
+let idC = 2000;
+function uid(){return 'x'+(++idC)+Date.now();}
+
+function loadState(){
+  try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+// ─── RENDER ───────────────────────────────────────────────
+function render(){renderStats();renderSessions();}
+
+function renderStats(){
+  const all=state.sessions.flatMap(s=>s.speakers);
+  const panels=state.sessions.reduce((a,s)=>a+(s.panels||[]).length,0);
+  const totalSlots=all.length+panels;
+  const confirmed=all.filter(s=>s.confirmed).length;
+  const tablesFilled=state.sessions.reduce((a,s)=>(s.tables||[]).reduce((b,t)=>b+(t.reserved?1:0),0)+a,0);
+  const totalTables=state.sessions.filter(s=>!s.isPool).reduce((a,s)=>a+(s.tables||[]).length,0);
+  document.getElementById('statsBar').innerHTML=`
+    <div class="stat"><span class="stat-num gold">${state.sessions.filter(s=>!s.isPool).length}</span><span class="stat-label">Sessions</span></div>
+    <div class="stat"><span class="stat-num">${totalSlots}</span><span class="stat-label">Speaker spots</span></div>
+    <div class="stat"><span class="stat-num green">${confirmed}</span><span class="stat-label">Confirmed</span></div>
+    <div class="stat"><span class="stat-num">${panels}</span><span class="stat-label">Panel groups</span></div>
+    <div class="stat"><span class="stat-num gold">${tablesFilled}/${totalTables}</span><span class="stat-label">Tables reserved</span></div>
+  `;
+}
+
+function renderSessions(){
+  document.getElementById('mainContent').innerHTML=state.sessions.map(s=>renderSession(s)).join('');
+  attachDrag();
+}
+
+function renderSession(s){
+  const isOpen=openSessions.has(s.id);
+  const conf=s.speakers.filter(x=>x.confirmed).length;
+  const total=s.speakers.length+(s.panels||[]).length;
+  let badge='';
+  if(s.isPool)badge=`<span class="badge badge-pool">Alternates</span>`;
+  else if(conf===total&&total>0)badge=`<span class="badge badge-confirmed">✓ All confirmed</span>`;
+  else if(conf>0)badge=`<span class="badge badge-pending">${conf}/${total} confirmed</span>`;
+  else badge=`<span class="badge badge-pending">Pending</span>`;
+
+  const speakersHTML=renderSpeakersList(s);
+  const tablesHTML=s.isPool?'':`<div class="col-tables">${renderTables(s)}</div>`;
+  const notesHTML=`<div class="col-notes">
+    <div class="col-label">Notes</div>
+    <textarea class="notes-area" placeholder="Add notes for this session…" onchange="updateNotes(${s.id},this.value)">${esc(s.notes||'')}</textarea>
+  </div>`;
+
+  const gridStyle=s.isPool?'grid-template-columns:1fr':'grid-template-columns:1fr 1fr 1fr';
+
+  return `<div class="session-card ${s.isPool?'is-pool':''} ${isOpen?'open':''}" id="sc-${s.id}">
+    <div class="session-date-strip">
+      <div class="session-num-title">
+        <span class="session-num">${s.num}</span>
+        <input class="session-title-input" value="${esc(s.title)}" onchange="updateTitle(${s.id},this.value)" onclick="event.stopPropagation()" />
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        ${s.date?`<span class="session-date">${s.date}</span>`:'<span class="session-date" style="color:#9A88C0;">Unplaced</span>'}
+        ${badge}
+        <button class="toggle-btn" onclick="toggleSession(${s.id})" title="Toggle">▾</button>
+      </div>
+    </div>
+    <div class="session-body">
+      <div class="session-inner" style="${gridStyle}">
+        <div class="col-speakers">
+          <div class="col-label">
+            <span>Speakers</span>
+          </div>
+          ${s.isPool?`<div class="pool-label">Not yet placed — move to a session</div>`:''}
+          <div class="speakers-list" data-sid="${s.id}">
+            ${speakersHTML}
+          </div>
+          <div class="add-row">
+            <button class="add-sm-btn" onclick="addSpeaker(${s.id})">＋ Speaker</button>
+            <button class="add-sm-btn" onclick="addPanel(${s.id})">＋ Panel group</button>
+          </div>
+        </div>
+        ${tablesHTML}
+        ${s.isPool?'':notesHTML}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSpeakersList(s){
+  let html='';
+  (s.speakers||[]).forEach(sp=>{
+    html+=renderSpeakerRow(sp,s.id);
+  });
+  (s.panels||[]).forEach(p=>{
+    html+=renderPanelGroup(p,s.id);
+  });
+  return html;
+}
+
+function renderSpeakerRow(sp,sid){
+  const logoSrc=sp.logo||'';
+  const hasLogo=logoSrc?'has-logo':'';
+  return `<div class="speaker-slot" draggable="true" data-spid="${sp.id}" data-sid="${sid}">
+    <span class="slot-handle" title="Drag to reorder">⠿</span>
+    <div class="spk-logo-wrap ${hasLogo}" id="logo-wrap-${sp.id}" title="Click to upload logo">
+      <img src="${esc(logoSrc)}" alt="logo" />
+      <span class="spk-logo-placeholder">Logo</span>
+      <input class="spk-logo-input" type="file" accept="image/*" onchange="uploadSpkLogo(event,${sid},'${sp.id}')" />
+      <button class="spk-logo-remove" onclick="removeSpkLogo(event,${sid},'${sp.id}')">✕</button>
+    </div>
+    <div class="speaker-info">
+      <div style="display:flex;align-items:center;gap:4px;">
+        <button class="spk-name-btn" onclick="openBio(${sid},'${sp.id}')" title="Click to add/edit bio">${esc(sp.name)||'(no name)'}</button>
+        ${sp.bio?'<span class="spk-bio-dot" title="Bio added"></span>':''}
+      </div>
+      <input class="spk-name-input" value="${esc(sp.name)}" placeholder="Name" onchange="updateSpk(${sid},'${sp.id}','name',this.value)" style="display:none;" />
+      <input class="spk-org-input" value="${esc(sp.org)}" placeholder="Organization" onchange="updateSpk(${sid},'${sp.id}','org',this.value)" />
+      <input class="spk-role-input" value="${esc(sp.role)}" placeholder="Role" onchange="updateSpk(${sid},'${sp.id}','role',this.value)" />
+      <input class="spk-email-input" value="${esc(sp.email)}" placeholder="Email" onchange="updateSpk(${sid},'${sp.id}','email',this.value)" />
+      <input class="spk-phone-input" value="${esc(sp.phone)}" placeholder="Phone" onchange="updateSpk(${sid},'${sp.id}','phone',this.value)" />
+    </div>
+    <div class="spk-btns">
+      <button class="approve-btn ${sp.confirmed?'confirmed':''}" title="${sp.confirmed?'Confirmed':'Mark confirmed'}" onclick="toggleConfirm(${sid},'${sp.id}')">${sp.confirmed?'✓':''}</button>
+      <button class="icon-btn move" title="Move to another session" onclick="openMove(${sid},'${sp.id}','speaker')">⇄</button>
+      <button class="icon-btn del" title="Remove" onclick="deleteSpk(${sid},'${sp.id}')">✕</button>
+    </div>
+  </div>`;
+}
+
+function renderPanelGroup(p,sid){
+  const members=(p.members||[]).map(m=>`
+    <div class="panel-member" data-pmid="${m.id}" data-pgid="${p.id}" data-sid="${sid}">
+      <span style="font-size:11px;color:var(--border);">—</span>
+      <input class="panel-member-name spk-name-input" style="font-size:12px;font-weight:400;" value="${esc(m.name)}" placeholder="Panelist name" onchange="updatePanelMember(${sid},'${p.id}','${m.id}','name',this.value)" />
+      <input class="panel-member-name spk-email-input" style="width:100px;" value="${esc(m.email||'')}" placeholder="Email" onchange="updatePanelMember(${sid},'${p.id}','${m.id}','email',this.value)" />
+      <button class="icon-btn del" onclick="deletePanelMember(${sid},'${p.id}','${m.id}')">✕</button>
+    </div>`).join('');
+  return `<div class="panel-group" data-pgid="${p.id}" data-sid="${sid}">
+    <div class="panel-group-header">
+      <span class="badge badge-panel" style="margin-left:0;">Panel</span>
+      <input class="panel-group-name-input" value="${esc(p.name)}" placeholder="Panel name / topic" onchange="updatePanel(${sid},'${p.id}','name',this.value)" />
+      <button class="icon-btn move" title="Move panel" onclick="openMove(${sid},'${p.id}','panel')">⇄</button>
+      <button class="icon-btn del" title="Remove panel" onclick="deletePanel(${sid},'${p.id}')">✕</button>
+    </div>
+    ${members}
+    <div class="add-row" style="padding:5px 10px;">
+      <button class="add-sm-btn" onclick="addPanelMember(${sid},'${p.id}')">＋ Panelist</button>
+    </div>
+  </div>`;
+}
+
+function renderTables(s){
+  const tables=s.tables||[];
+  const slots=tables.map((t,i)=>`
+    <div class="table-slot">
+      <div class="table-slot-num"><span class="table-dot"></span>Table ${i+1}</div>
+      <input class="table-field" value="${esc(t.name)}" placeholder="Company / Organization" onchange="updateTable(${s.id},${i},'name',this.value)" />
+      <input class="table-field" value="${esc(t.contact||'')}" placeholder="Contact name" onchange="updateTable(${s.id},${i},'contact',this.value)" />
+      <button class="table-reserve-btn ${t.reserved?'reserved':''}" onclick="toggleTableReserve(${s.id},${i})">${t.reserved?'✓ Reserved':'Mark reserved'}</button>
+    </div>`).join('');
+  return `<div class="col-label"><span>Table sponsors</span><span style="font-size:10px;color:var(--muted);">${tables.filter(t=>t.reserved).length}/${tables.length} filled</span></div>${slots}`;
+}
+
+// ─── ACTIONS ──────────────────────────────────────────────
+function toggleSession(id){
+  if(openSessions.has(id))openSessions.delete(id);else openSessions.add(id);
+  render();
+}
+function expandAll(){state.sessions.forEach(s=>openSessions.add(s.id));render();}
+function collapseAll(){openSessions.clear();render();}
+
+function updateTitle(sid,v){const s=find(sid);if(s){s.title=v;save();renderStats();}}
+function updateNotes(sid,v){const s=find(sid);if(s){s.notes=v;save();}}
+function updateSpk(sid,spid,f,v){const sp=findSpk(sid,spid);if(sp){sp[f]=v;save();renderStats();}}
+function updateTable(sid,i,f,v){const s=find(sid);if(s&&s.tables[i]){s.tables[i][f]=v;save();renderStats();}}
+function toggleTableReserve(sid,i){const s=find(sid);if(s&&s.tables[i]){s.tables[i].reserved=!s.tables[i].reserved;save();render();}}
+function updatePanel(sid,pgid,f,v){const p=findPanel(sid,pgid);if(p){p[f]=v;save();}}
+function updatePanelMember(sid,pgid,mid,f,v){const p=findPanel(sid,pgid);if(!p)return;const m=p.members.find(x=>x.id===mid);if(m){m[f]=v;save();}}
+
+function toggleConfirm(sid,spid){const sp=findSpk(sid,spid);if(sp){sp.confirmed=!sp.confirmed;save();render();}}
+function addSpeaker(sid){const s=find(sid);if(!s)return;s.speakers.push({id:uid(),name:'',org:'',role:'',email:'',phone:'',confirmed:false,isPanel:false});openSessions.add(sid);save();render();focusLast('.spk-name-input','[data-sid="'+sid+'"]');}
+function deleteSpk(sid,spid){const s=find(sid);if(!s)return;if(!confirm('Remove this speaker?'))return;s.speakers=s.speakers.filter(x=>x.id!==spid);save();render();}
+
+function addPanel(sid){
+  const s=find(sid);if(!s)return;
+  if(!s.panels)s.panels=[];
+  s.panels.push({id:uid(),name:'Panel discussion',members:[{id:uid(),name:'',email:''}]});
+  openSessions.add(sid);save();render();
+}
+function deletePanel(sid,pgid){const s=find(sid);if(!s)return;if(!confirm('Remove this panel group?'))return;s.panels=s.panels.filter(p=>p.id!==pgid);save();render();}
+function addPanelMember(sid,pgid){const p=findPanel(sid,pgid);if(!p)return;if(!p.members)p.members=[];p.members.push({id:uid(),name:'',email:''});save();render();}
+function deletePanelMember(sid,pgid,mid){const p=findPanel(sid,pgid);if(!p)return;p.members=p.members.filter(m=>m.id!==mid);save();render();}
+
+function find(sid){return state.sessions.find(s=>s.id===sid);}
+function findSpk(sid,spid){const s=find(sid);return s?s.speakers.find(x=>x.id===spid):null;}
+function findPanel(sid,pgid){const s=find(sid);return s?(s.panels||[]).find(p=>p.id===pgid):null;}
+
+function focusLast(sel,ctxSel){setTimeout(()=>{const ctx=document.querySelector(ctxSel);if(ctx){const all=ctx.querySelectorAll(sel);if(all.length)all[all.length-1].focus();}},60);}
+
+// ─── MOVE MODAL ───────────────────────────────────────────
+function openMove(sid,itemId,type){
+  movingEntry={sid,itemId,type};
+  let label='';
+  if(type==='speaker'){const sp=findSpk(sid,itemId);label=sp?sp.name:'Speaker';}
+  else{const p=findPanel(sid,itemId);label=p?p.name:'Panel';}
+  document.getElementById('moveModalSub').textContent='Moving: '+label;
+  document.getElementById('moveModalGrid').innerHTML=state.sessions.map(s=>{
+    if(s.id===sid)return'';
+    return`<button class="pick-btn" onclick="doMove(${s.id})"><span class="pick-num">${s.num} ${s.date||'Unplaced'}</span>${esc(s.title)}</button>`;
+  }).join('');
+  document.getElementById('moveModal').classList.add('open');
+}
+function doMove(targetSid){
+  if(!movingEntry)return;
+  const{sid,itemId,type}=movingEntry;
+  const from=find(sid),to=find(targetSid);
+  if(!from||!to)return;
+  if(type==='speaker'){
+    const idx=from.speakers.findIndex(x=>x.id===itemId);
+    if(idx===-1)return;
+    const[sp]=from.speakers.splice(idx,1);
+    to.speakers.push(sp);
+    toast(`Moved ${sp.name||'speaker'} to ${to.num} ${to.title}`);
+  } else {
+    const idx=(from.panels||[]).findIndex(x=>x.id===itemId);
+    if(idx===-1)return;
+    const[p]=from.panels.splice(idx,1);
+    if(!to.panels)to.panels=[];
+    to.panels.push(p);
+    toast(`Moved panel to ${to.num} ${to.title}`);
+  }
+  openSessions.add(targetSid);
+  save();closeModal();render();
+}
+function closeModal(){document.getElementById('moveModal').classList.remove('open');movingEntry=null;}
+
+// ─── DRAG WITHIN SESSION ──────────────────────────────────
+function attachDrag(){
+  let src=null;
+  document.querySelectorAll('.speaker-slot').forEach(row=>{
+    row.addEventListener('dragstart',e=>{src=row;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    row.addEventListener('dragend',()=>{row.classList.remove('dragging');document.querySelectorAll('.drag-over-before').forEach(el=>el.classList.remove('drag-over-before'));});
+    row.addEventListener('dragover',e=>{e.preventDefault();if(row!==src)row.classList.add('drag-over-before');});
+    row.addEventListener('dragleave',()=>row.classList.remove('drag-over-before'));
+    row.addEventListener('drop',e=>{
+      e.preventDefault();row.classList.remove('drag-over-before');
+      if(!src||src===row)return;
+      const fromSid=parseInt(src.dataset.sid),toSid=parseInt(row.dataset.sid);
+      const fromSpid=src.dataset.spid,toSpid=row.dataset.spid;
+      const fromS=find(fromSid),toS=find(toSid);
+      if(!fromS||!toS)return;
+      const fi=fromS.speakers.findIndex(x=>x.id===fromSpid);
+      const ti=toS.speakers.findIndex(x=>x.id===toSpid);
+      if(fi===-1||ti===-1)return;
+      const[sp]=fromS.speakers.splice(fi,1);
+      toS.speakers.splice(ti,0,sp);
+      save();render();
+    });
+  });
+}
+
+// ─── EXPORT ───────────────────────────────────────────────
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='aging_well_speakers.json';a.click();URL.revokeObjectURL(url);
+  toast('Exported!');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+
+// ─── BIO MODAL ────────────────────────────────────────────
+let bioEntry = null;
+function openBio(sid, spid){
+  bioEntry = {sid, spid};
+  const sp = findSpk(sid, spid);
+  if(!sp) return;
+  document.getElementById('bioModalName').textContent = sp.name || '(no name)';
+  document.getElementById('bioModalMeta').textContent = [sp.role, sp.org].filter(Boolean).join(' · ');
+  const ta = document.getElementById('bioTextarea');
+  ta.value = sp.bio || '';
+  updateBioCount();
+  // logo
+  const logoImg = document.getElementById('bioModalLogo');
+  const logoPlaceholder = document.getElementById('bioModalLogoPlaceholder');
+  if(sp.logo){
+    logoImg.src = sp.logo;
+    logoImg.classList.add('show');
+    logoPlaceholder.style.display = 'none';
+  } else {
+    logoImg.src = '';
+    logoImg.classList.remove('show');
+    logoPlaceholder.style.display = 'flex';
+  }
+  document.getElementById('bioModal').classList.add('open');
+  setTimeout(()=>ta.focus(), 100);
+}
+function closeBioModal(){
+  document.getElementById('bioModal').classList.remove('open');
+  bioEntry = null;
+}
+function updateBioCount(){
+  const ta = document.getElementById('bioTextarea');
+  document.getElementById('bioCharCount').textContent = ta.value.length;
+}
+function saveBio(){
+  if(!bioEntry) return;
+  const sp = findSpk(bioEntry.sid, bioEntry.spid);
+  if(sp){
+    sp.bio = document.getElementById('bioTextarea').value.trim();
+    save();
+  }
+  closeBioModal();
+  render();
+  toast('Bio saved');
+}
+
+// ─── SPEAKER LOGOS ────────────────────────────────────────
+function uploadSpkLogo(e,sid,spid){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const sp=findSpk(sid,spid);
+    if(sp){sp.logo=ev.target.result;save();}
+    const wrap=document.getElementById('logo-wrap-'+spid);
+    if(wrap){
+      wrap.querySelector('img').src=ev.target.result;
+      wrap.classList.add('has-logo');
+      e.target.value='';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function removeSpkLogo(e,sid,spid){
+  e.stopPropagation();e.preventDefault();
+  const sp=findSpk(sid,spid);
+  if(sp){sp.logo='';save();}
+  const wrap=document.getElementById('logo-wrap-'+spid);
+  if(wrap){wrap.querySelector('img').src='';wrap.classList.remove('has-logo');}
+}
+// ─── LOGO ─────────────────────────────────────────────────
+const LOGO_KEY='agingwell_logo';
+function uploadLogo(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const src=ev.target.result;
+    localStorage.setItem(LOGO_KEY,src);
+    showLogo(src);
+  };
+  reader.readAsDataURL(file);
+}
+function showLogo(src){
+  const img=document.getElementById('logoImg');
+  const label=document.getElementById('logoLabel');
+  const remove=document.getElementById('logoRemove');
+  img.src=src;img.style.display='block';
+  label.style.display='none';
+  remove.style.display='flex';
+  document.getElementById('logoInput').value='';
+}
+function removeLogo(e){
+  e.stopPropagation();
+  localStorage.removeItem(LOGO_KEY);
+  const img=document.getElementById('logoImg');
+  img.src='';img.style.display='none';
+  document.getElementById('logoLabel').style.display='block';
+  document.getElementById('logoRemove').style.display='none';
+}
+(function initLogo(){const s=localStorage.getItem(LOGO_KEY);if(s)showLogo(s);})();
+
+render();
+</script>
+</body>
+</html>
